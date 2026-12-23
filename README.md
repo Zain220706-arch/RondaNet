@@ -1,4 +1,4 @@
-# RondaNetAplikasi web berbasis Flask untuk mendeteksi dan mengklasifikasikan pola koneksi jaringan yang mencurigakan menggunakan pendekatan Hybrid Machine Learning (Random Forest + kNN Anomaly Detection) dengan dataset NSL-KDD.
+# RondaNet Aplikasi web berbasis Flask untuk mendeteksi dan mengklasifikasikan pola koneksi jaringan yang mencurigakan menggunakan pendekatan Hybrid Machine Learning (Random Forest + kNN Anomaly Detection) dengan dataset NSL-KDD.
 
 ## Jalankan
     pip install -r requirements.txt

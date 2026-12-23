@@ -1,5 +1,4 @@
-# RondaNet
-Aplikasi web untuk menandai koneksi jaringan yang mirip serangan (Flask, Random Forest + deteksi anomali kNN, HTML/CSS/JavaScript).
+# RondaNetAplikasi web berbasis Flask untuk mendeteksi dan mengklasifikasikan pola koneksi jaringan yang mencurigakan menggunakan pendekatan Hybrid Machine Learning (Random Forest + kNN Anomaly Detection) dengan dataset NSL-KDD.
 
 ## Jalankan
     pip install -r requirements.txt

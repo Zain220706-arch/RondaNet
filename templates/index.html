@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RondaNet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <aside>
+    <h1>RondaNet</h1>
+    <nav>
+      <button data-tab="analisis" aria-pressed="true">⌂ Dashboard</button>
+      <button data-tab="performa" aria-pressed="false">▥ Analitik</button>
+      <button data-tab="catatan" aria-pressed="false">☰ Log ancaman</button>
+      <button data-tab="olah" aria-pressed="false">✦ Olah data</button>
+      <button data-tab="atur" aria-pressed="false">⚙ Pengaturan</button>
+      <button data-tab="tentang" aria-pressed="false">ⓘ Tentang</button>
+    </nav>
+    <p>Deteksi anomali jaringan dengan Random Forest dan kNN.</p>
+  </aside>
+  <main>
+    <div class="atas">
+      <p id="status" role="status">Memuat data contoh…</p>
+      <div class="aksi">
+        <label class="unggah">⬆ Unggah CSV<input type="file" id="berkas" accept=".csv,.txt"></label>
+        <button id="unduh">⬇ Unduh hasil</button>
+        <button id="contoh">Analisis 1.000 data contoh</button>
+      </div>
+    </div>
+
+    <section id="analisis">
+      <div id="hasil" hidden>
+        <div class="kartu-angka">
+          <div class="panel">Koneksi diperiksa<strong id="total"></strong></div>
+          <div class="panel bahaya">Ancaman terdeteksi<strong id="curiga"></strong></div>
+          <div class="panel aman">Koneksi aman<strong id="persen"></strong></div>
+          <div class="panel">Waktu analisis<strong id="waktu"></strong></div>
+        </div>
+        <div class="baris">
+          <div class="panel">
+            <div class="judul"><h2>Ikhtisar lalu lintas</h2>
+              <div id="rentang"><button data-n="100">100</button><button data-n="250">250</button><button data-n="0" aria-pressed="true">Semua</button></div>
+            </div>
+            <p class="legenda"><span class="n">Normal</span><span class="s">Mencurigakan</span></p>
+            <svg id="grafik" viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="Grafik koneksi normal dan mencurigakan"></svg>
+            <p class="sumbu"><span>Koneksi pertama</span><span id="akhir"></span></p>
+          </div>
+          <div class="panel tengah">
+            <h2>Deteksi ancaman</h2>
+            <div id="tanda">!</div>
+            <p id="ringkas"></p>
+            <button class="ke-log">Lihat rincian</button>
+          </div>
+        </div>
+        <div class="baris">
+          <div class="panel">
+            <h2>Aktivitas terbaru</h2>
+            <div class="gulir"><table><thead><tr><th>Baris</th><th>Protokol</th><th>Layanan</th><th>Status</th><th>Risiko</th></tr></thead><tbody id="terbaru"></tbody></table></div>
+          </div>
+          <div class="panel tengah">
+            <h2>Hasil prediksi AI</h2>
+            <p id="prediksi"></p>
+            <div class="meter"><i id="yakin"></i></div>
+            <p id="evaluasi"></p>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Simulasi pemantauan langsung</h2>
+          <button id="pantau">Mulai pemantauan</button>
+          <ul id="log" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="performa" hidden>
+      <div class="panel"><h2>Kecurigaan per protokol</h2><div id="protokol"></div></div>
+      <div class="panel">
+        <p id="skor">Menghitung performa model…</p>
+        <div class="matriks" id="matriks"></div>
+        <h2>Serangan yang terdeteksi per jenis</h2>
+        <div id="jenis-serangan"></div>
+        <h2>Fitur paling berpengaruh pada Random Forest</h2>
+        <div id="penting"></div>
+      </div>
+    </section>
+
+    <section id="catatan" class="panel" hidden>
+      <div class="saring">
+        <select id="jenis" aria-label="Saring protokol"><option value="">Semua protokol</option><option>tcp</option><option>udp</option><option>icmp</option></select>
+        <input type="search" id="cari" placeholder="Cari layanan, misalnya http" aria-label="Cari layanan">
+      </div>
+      <p id="alasan" role="status">Klik nomor baris untuk melihat kenapa koneksi itu mencurigakan.</p>
+      <div class="gulir"><table><thead><tr><th>Baris</th><th>Protokol</th><th>Layanan</th><th>Flag</th><th>Skor</th><th>Label asli</th></tr></thead><tbody id="tabel"></tbody></table></div>
+    </section>
+
+    <section id="olah" hidden>
+      <div class="panel">
+        <h2>Bersihkan data dan EDA</h2>
+        <p>Unggah CSV apa saja dengan nama kolom di baris pertama (maksimal 5 MB).</p>
+        <input type="file" id="data-mentah" accept=".csv,.txt">
+        <p class="saring">
+          <label><input type="checkbox" name="opsi" value="duplikat" checked> Hapus duplikat</label>
+          <label><input type="checkbox" name="opsi" value="isi" checked> Isi nilai kosong (median atau modus)</label>
+          <label><input type="checkbox" name="opsi" value="outlier"> Buang outlier (IQR)</label>
+          <label><input type="checkbox" name="opsi" value="huruf" checked> Seragamkan huruf</label>
+          <label><input type="checkbox" name="opsi" value="negatif"> Anggap angka negatif salah</label>
+        </p>
+        <button id="proses">Bersihkan data</button>
+        <button id="unduh-bersih" disabled>Unduh CSV bersih</button>
+        <p id="status-olah" role="status"></p>
+      </div>
+      <div id="hasil-olah" hidden>
+        <div class="panel"><h2>Sebelum dan sesudah</h2><div class="gulir"><table id="t-ringkas"></table></div></div>
+        <div class="panel"><h2>Apa saja yang diperbaiki</h2><table id="t-catatan"></table></div>
+        <div class="panel"><h2>Diagram lingkaran (persen)</h2><div class="galeri" id="lingkaran"></div></div>
+        <div class="panel"><h2>Pratinjau data bersih</h2><div class="gulir"><table id="t-pratinjau"></table></div></div>
+        <div class="panel"><h2>Statistik kolom angka</h2><div class="gulir"><table id="t-statistik"></table></div></div>
+        <div class="panel"><h2>Diagram batang distribusi</h2><div class="galeri" id="distribusi"></div></div>
+        <div class="panel"><h2>Korelasi antarkolom</h2><div class="gulir"><table id="t-korelasi"></table></div></div>
+      </div>
+    </section>
+
+    <section id="atur" class="panel" hidden>
+      <label>Ambang kecurigaan: <b id="nilai">50%</b><input type="range" id="ambang" min="5" max="95" value="50"></label>
+    </section>
+
+    <section id="tentang" class="panel" hidden>
+      <p>RondaNet menandai koneksi jaringan yang mirip serangan, dilatih dengan dataset NSL-KDD. Ini project pembelajaran, bukan pemantau jaringan sungguhan.</p>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  <script src="{{ url_for('static', filename='performa.js') }}"></script>
+  <script src="{{ url_for('static', filename='pantau.js') }}"></script>
+  <script src="{{ url_for('static', filename='olah.js') }}"></script>
+</body>
+</html>

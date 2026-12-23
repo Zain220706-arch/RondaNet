@@ -1,0 +1,30 @@
+﻿# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Machine Learning
+*.joblib
+*.pkl
+*.model
+
+# Local data
+uploads/
+reports/
+*.log
+
+# Development
+.vscode/
+.idea/
+.pytest_cache/
+.coverage
+
+# OS
+.DS_Store
+Thumbs.db
